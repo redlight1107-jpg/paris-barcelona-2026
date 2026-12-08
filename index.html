@@ -426,8 +426,8 @@ function shopRow(it, idx){
   var key = "s" + idx, on = !!S.shop[key];
   var sub = [];
   if(it.brand) sub.push(esc(it.brand));
-  if(it.where && it.where !== it.brand) sub.push(esc(it.where));
-  var price = [it.eur, it.krw].filter(function(x){ return !!x; }).join(" · ");
+  if(it.where && it.where !== it.brand && !/^https?:/.test(it.where)) sub.push(esc(it.where));
+  var price = [it.eur, it.krw].filter(function(x){ return !!x && x !== "₩0"; }).join(" · ");
   var pic = it.img && D.img[it.img];
   var h = '<div class="item' + (on?" done":"") + '">';
   h += '<button class="cb' + (on?" on":"") + '" data-t="shop" data-k="' + key + '" aria-label="체크">✓</button>';
