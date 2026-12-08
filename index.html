@@ -192,7 +192,8 @@ a{color:inherit}
 .gst:last-of-type{border-bottom:0;padding-bottom:2px}
 .gsn{flex:0 0 18px;height:18px;border-radius:50%;background:#16233a;color:#fff;font-size:9.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px}
 .gstx{font-size:11.5px;color:#4d5663;line-height:1.58}
-.gstx b{font-weight:800;color:#1b1f26;display:block;font-size:12.5px;margin-bottom:2px;line-height:1.35}
+.gstx b{font-weight:800;color:#1b1f26}
+.gstx b.gstt{display:block;font-size:12.5px;margin-bottom:2px;line-height:1.35}
 .kv{display:flex;gap:8px;padding:6px 0;border-top:1px solid #f4f2ec;font-size:11.5px}
 .kv:first-of-type{border-top:1px solid #eeebe4;margin-top:7px}
 .kvk{flex:0 0 60px;color:#8d949e;font-weight:800;line-height:1.5}
@@ -525,7 +526,7 @@ function guideHTML(g, idx){
   h += '<span class="gw">' + esc(g.when) + '</span></summary><div class="gdb">';
   h += '<div class="glead">' + g.lead + '</div>';
   for(var i=0;i<g.steps.length;i++){
-    h += '<div class="gst"><span class="gsn">' + (i+1) + '</span><span class="gstx"><b>' + g.steps[i][0] + '</b>' + g.steps[i][1] + '</span></div>';
+    h += '<div class="gst"><span class="gsn">' + (i+1) + '</span><span class="gstx"><b class="gstt">' + g.steps[i][0] + '</b>' + g.steps[i][1] + '</span></div>';
   }
   for(var k=0;k<g.facts.length;k++) h += kv(g.facts[k][0], g.facts[k][1]);
   var links = "";
@@ -567,7 +568,7 @@ function renderBook(){
        + (p.city ? ' <span class="tk">' + esc(p.city) + '</span>' : '') + '</div>';
     var l4 = [];
     if(p.p3) l4.push("3인 " + esc(p.p3));
-    if(p.p1) l4.push("1인 " + esc(p.p1));
+    if(p.p1) l4.push(/^무료|^0/.test(p.p1) ? "무료" : "1인 " + esc(p.p1));
     if(l4.length) h += '<div class="rs">' + l4.join(" · ") + '</div>';
     if(p.pre) h += '<div class="rn"><b>시트 조건</b> · ' + esc(p.pre) + '</div>';
     if(p.hours) h += '<div class="rn"><b>시간</b> · ' + esc(p.hours) + '</div>';
@@ -613,7 +614,7 @@ function renderBook(){
   // 따라하기 안내
   h += '<details class="sec" open><summary><span class="ic">🚇</span>현지 이동 따라하기<span class="cnt">' + D.guides.length + '개</span><span class="chev">▶</span></summary><div class="secbody">';
   h += '<div class="rn" style="padding:2px 0 8px">공항에서 숙소까지, 교통권 사고 쓰는 법, 비행기 탑승수속 순서예요. 현지에서 이 화면만 보고 따라 할 수 있게 적었어요.</div>';
-  for(i=0;i<D.guides.length;i++) h += guideHTML(D.guides[i], -1);
+  for(i=0;i<D.guides.length;i++) h += guideHTML(D.guides[i], i);
   h += '</div></details>';
 
   // 긴급
