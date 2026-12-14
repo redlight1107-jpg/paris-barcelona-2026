@@ -238,6 +238,46 @@ a{color:inherit}
 .cfh{font-size:9.5px;font-weight:800;color:#7d8a7f;letter-spacing:.05em;margin-bottom:2px}
 .cfi{font-size:12.5px;line-height:1.75}
 .dh-hint{margin-top:8px;font-size:11px;color:#8b887e;font-weight:600;line-height:1.45}
+
+/* 2026-12-14: 🎧 오디오 가이드 전용 탭 */
+.tabbar{grid-template-columns:repeat(6,1fr)}
+.aumemo{margin:0 16px 10px;padding:11px 12px;background:#f7f8fb;border:1px solid #e3e8f1;border-radius:12px}
+.aumemo .amh{font-size:10px;font-weight:800;color:#1f3b63;letter-spacing:.05em}
+.aumemo .amt{font-size:12px;color:#4d5663;line-height:1.6;margin-top:4px}
+.aumemo .amt b{color:#1b1f26;font-weight:800}
+.aumemo .amt+.amt{margin-top:4px}
+.aumemo .amn{font-size:9.5px;font-weight:800;color:#8a7c63;letter-spacing:.05em;margin-right:4px}
+.agday{margin:15px 0 0}
+.agdh{display:flex;align-items:baseline;gap:7px;margin:0 16px 7px}
+.agdh b{font-size:14px;letter-spacing:-.02em}
+.agdh span{font-size:9.5px;font-weight:800;color:#fff;background:#1f3b63;padding:2px 6px;border-radius:6px;letter-spacing:.03em}
+.agdh span.b{background:#b4553c}
+.agcard{margin:0 16px 9px;border:1px solid #e5e2da;border-radius:13px;background:#fff;padding:11px 12px}
+.agtop{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.agt{font-size:11px;font-weight:800;color:#8d949e;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.agn{font-size:13.5px;font-weight:800;letter-spacing:-.015em;line-height:1.35;flex:1 1 auto;min-width:0}
+.abg{flex:0 0 auto;font-size:9px;font-weight:800;padding:2px 6px;border-radius:999px;white-space:nowrap;letter-spacing:-.01em}
+.abg.ok{background:#e6f2e9;color:#2f6b45}
+.abg.mid{background:#fdf3e3;color:#8a5c12}
+.abg.no{background:#fdeceb;color:#a33d33}
+.agrow{display:flex;gap:7px;margin-top:7px;font-size:11.5px;line-height:1.58;color:#4d5663}
+.agk{flex:0 0 42px;font-size:9.5px;font-weight:800;color:#8d949e;padding-top:2px;letter-spacing:.02em}
+.agv{flex:1;min-width:0}
+.agv b{color:#1b1f26;font-weight:800}
+.aglinks{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.abtn{display:inline-flex;align-items:center;gap:4px;padding:6px 9px;border:1px solid #d7dee9;border-radius:9px;background:#fff;
+  color:#1f4b7a;font-size:11px;font-weight:800;text-decoration:none;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent}
+.abtn:active{background:#eef3f9}
+.abtn.app{border-color:#c9d8ec;background:#f4f8fd}
+.agkor{margin-top:9px;padding:8px 9px 7px;background:#fbfaf6;border:1px solid #ece7dc;border-radius:10px}
+.agkh{font-size:9.5px;font-weight:800;color:#8a7c63;letter-spacing:.05em;margin-bottom:3px}
+.agkr{display:flex;gap:6px;align-items:flex-start;padding:3px 0;font-size:11.5px;line-height:1.5;color:#4d5663}
+.agp{flex:0 0 52px;font-size:10px;font-weight:800;color:#1f4b7a;padding-top:1px;letter-spacing:-.02em}
+.agkt{flex:1;min-width:0}
+.agkr .abtn{padding:4px 7px;font-size:10px;margin-left:auto}
+.agwarn{margin-top:8px;padding:8px 9px;background:#fdf6ec;border:1px solid #f2e2c4;border-radius:9px;font-size:10.5px;color:#7d5a1a;line-height:1.5}
+.agwarn b{color:#6b4a0d}
+.agsub{font-size:10.5px;color:#9aa0a8;font-weight:700;line-height:1.5;margin-top:7px}
 </style>
 </head>
 <body>
@@ -297,10 +337,18 @@ a{color:inherit}
       <p class="fine">아이폰 홈 화면에 추가: Safari에서 열고 <b>공유 → 홈 화면에 추가</b>. 비행기 모드에서도 그대로 열립니다.</p>
       <p class="fine storewarn" hidden><b>이 화면에서는 체크 상태가 저장되지 않아요.</b> 파일을 사파리에서 열거나 홈 화면에 추가하면 저장됩니다.</p>
     </section>
+    <section id="page-audio" hidden>
+      <div class="pad" style="padding:14px 16px 2px">
+        <p class="fine" style="margin:0">관광지별 <b>오디오 가이드 현황</b>이에요. 예약에 포함된 공식 오디오가이드 → 현장 대여 → 한국어 대안 순으로 여행 일정 날짜에 맞춰 담았어요.</p>
+      </div>
+      <div id="audioBody"></div>
+      <p class="fine">앱 이름·언어·가격은 2026-12-14 공식 안내에서 확인한 값이에요. 현장 사정으로 달라질 수 있으니 방문 전 앱에서 한 번 더 확인하세요. 입장권을 사지 않은 곳은 입장권 예약도 따로 필요해요.</p>
+    </section>
   </main>
 
   <nav class="tabbar">
     <button class="tab on" data-tab="itin"><span class="ic">📅</span>일정</button>
+    <button class="tab" data-tab="audio"><span class="ic">🎧</span>오디오</button>
     <button class="tab" data-tab="place"><span class="ic">📍</span>장소</button>
     <button class="tab" data-tab="shop"><span class="ic">🛍️</span>쇼핑</button>
     <button class="tab" data-tab="book"><span class="ic">🎫</span>예약·교통</button>
@@ -676,8 +724,212 @@ function renderBook(){
   el("bookBody").innerHTML = h;
 }
 
+/* ---------------- 오디오 가이드 ---------------- */
+var AUSUM = [
+  ["이미 결제", "<b>투어라이브 올패스</b> — 파리 60개·바르셀로나 40개 투어 전부, 기기 2대까지(1+1), 90일. 12/11 파리 83,000원·바르셀로나 54,000원을 결제했어요. 3인 중 1명은 공식 앱·무료 코스로 들으면 돼요."],
+  ["한국어 포함", "예약에 포함 — <b>사그라다 파밀리아</b>, <b>카사 바트요</b> / 현장 대여 — <b>루브르 €6</b>, <b>오르세 €6</b> (3인이면 각 €18)"],
+  ["한국어 없음", "공식 앱·대여는 있는데 한국어가 없는 곳 — 몬세라트, 구엘 공원, 노트르담, 생트샤펠, 콩시에르주리, 바르셀로나 대성당, 산타 마리아 델 피, 에펠탑 웹가이드"],
+  ["준비", "<b>3.5mm 유선 이어폰 3개</b>(수화기·대여기기 단자용)와 각자 블루투스 이어폰, 보조배터리. 앱은 출국 전 와이파이에서 설치하고 오디오는 미리 받아 두세요."]
+];
+var AUAPPS = [
+  ["투어라이브(보유)", "https://apps.apple.com/kr/app/id1473242927"],
+  ["Sagrada Família", "https://apps.apple.com/kr/app/id1570335095"],
+  ["Gaudí App", "https://apps.apple.com/kr/app/id6529530034"],
+  ["Montserrat Visita", "https://apps.apple.com/kr/app/id6443699383"],
+  ["Park Güell", "https://apps.apple.com/kr/app/id6745973415"],
+  ["노트르담 대성당", "https://apps.apple.com/kr/app/id6738346001"],
+  ["로카라다", "https://apps.apple.com/kr/app/id6824806806"]
+];
+var AUDIO = [
+ {md:"12.15", dw:"화", city:"파리", c:"paris", items:[
+  {t:"19:30", n:"에투알 개선문", bg:["no","공식 오디오 없음"],
+   rows:[["공식","현장에서 <b>무료 방문 안내서</b>(11개 언어, 한국어 없음)를 받거나 <b>공식 웹앱</b>(앱 설치 없이 접속, 5개 언어)에서 핵심·파사드·연표 3개 코스로 볼 수 있어요. 유료 오디오 대여는 없어요."]],
+   links:[["공식 웹앱","https://www.paris-arc-de-triomphe.fr/en/visit/tours-and-activities",""]],
+   kor:[["헤리티지 워킹","샹젤리제·개선문 코스 70분 · 5곳 · 무료, 앱·가입 없음","https://heritagewalking.com/ko/tours/paris-champs-elysees-arc-de-triomphe-the-triumphal-way"],
+        ["로카라다","파리 23개 스톱에 개선문 포함 · 한국어 내레이션","https://localada.com/audio-guides/paris/"],
+        ["리슨트립","개선문 오디오 가이드 5,000원 · 웹에서 바로","https://www.listen-trip.com/arc-de-triomphe-kr"]],
+   warn:"입장권은 아직 예약 전이에요(일정 탭 '예약필요'). 야간이라 이어폰 볼륨과 배터리를 미리 확인하세요."}
+ ]},
+ {md:"12.16", dw:"수", city:"파리", c:"paris", items:[
+  {t:"15:00", n:"에펠탑", bg:["mid","무료 가이드 · 한국어 없음"],
+   rows:[["공식","앱 설치 없이 <b>guide.toureiffel.paris</b>에 접속하면 층별 지도·360° 파노라마·퀴즈를 무료로 볼 수 있어요. 프랑스어·영어·스페인어·중국어 4개 언어라 한국어는 없어요. 타워 Wi-Fi(_WiFi_Tour_Eiffel)로도 열려요."]],
+   links:[["공식 모바일 가이드","https://guide.toureiffel.paris/static/index__en.html",""]],
+   kor:[["헤리티지 워킹","에펠탑 — 영광의 길 3시간 · 10곳 · 무료","https://heritagewalking.com/ko/tours/paris-iron-lady-the-path-of-glory"],
+        ["로카라다","에펠탑 페이지 · 한국어 내레이션","https://localada.com/audio-guides/paris/eiffel-tower/"]]},
+  {t:"16:00", n:"바토 파리지엥", bg:["ok","티켓에 한국어 포함"],
+   rows:[["듣는 법","승선장에서 <b>개별 오디오 수화기</b>를 무료로 받아요. 에펠탑 선착장 크루즈는 <b>13개 언어(한국어 포함)</b>이고 8개 언어를 동시에 송출해요. 하부 객실은 가이드가 직접 해설해요."],
+         ["준비","수화기를 받을 때 한국어 채널을 확인하고, 오른쪽 자리에 앉으면 에펠탑이 잘 보여요."]],
+   links:[["공식 예약·안내","https://www.bateauxparisiens.com/",""]],
+   warn:"16:00 탑승은 전날·당일 예약이에요. 15:40까지 도착하면 여유 있고, 다음 배는 16:20·17:00이에요."}
+ ]},
+ {md:"12.17", dw:"목", city:"파리", c:"paris", items:[
+  {t:"09:30", n:"몽마르뜨 · 사크레쾨르 대성당", bg:["no","공식 오디오 없음"],
+   rows:[["공식","사크레쾨르 대성당은 무료 입장이고 오디오가이드 대여가 없어요. 돔 전망대만 따로 유료예요."]],
+   kor:[["투어라이브","몽마르뜨 예술가들의 사랑과 전쟁 1시간 6분 · 올패스 포함","https://www.tourlive.co.kr/tour/207"],
+        ["헤리티지 워킹","몽마르트르 — 예술가의 언덕 78분 · 8곳 · 무료","https://heritagewalking.com/ko/tours/paris-montmartre-artists-cabarets-sacred-heights"],
+        ["로카라다","사크레쾨르 페이지 · 한국어","https://localada.com/audio-guides/paris/sacre-coeur/"]]},
+  {t:"18:00", n:"오르세 미술관", bg:["ok","현장 대여 한국어"],
+   rows:[["현장 대여","성인 <b>€6</b>(할인 €4)로 상설전 300여 작품을 <b>한국어 포함 10개 언어</b>로 들을 수 있어요. 입구 왼쪽 대여 카운터에서 받고 나올 때 반납해요. 특별전 해설은 프랑스어·영어만, 어린이용(€3.50)도 불·영만이에요."],
+         ["미리 예약","공식 예매에서 입장권과 함께 대여를 예약하면 카운터 줄을 줄일 수 있어요."]],
+   links:[["대여 안내·예약","https://billetterie.musee-orsay.fr/audio-guide-visite-css5-museeorsay-lgen-pg51-ei1065837.html",""]],
+   kor:[["투어라이브","오르세 미술관 핵심투어 3시간 57분 · 올패스 포함","https://www.tourlive.co.kr/tour/1269"],
+        ["리슨트립","오르세 7,000원 · 앱 없이 웹 · 73작품 271트랙 3시간 40분","https://www.listen-trip.com/orsay-museum-kr"]],
+   warn:"18:00 야간 입장이에요. 3인 대여면 €18이라 투어라이브·리슨트립과 겹치면 한쪽만 골라도 돼요."}
+ ]},
+ {md:"12.18", dw:"금", city:"파리", c:"paris", items:[
+  {t:"08:50", n:"루브르 박물관", bg:["ok","한국어 가이드 투어"],
+   rows:[["예약","<b>마이리얼트립 가이드랩 한국어 가이드 투어</b>로 08:50~12:45 예약돼 있어요. 투어가 끝난 뒤에는 자유 관람이에요."],
+         ["현장 대여","공식 오디오가이드 <b>€6</b> — 150여 점과 200여 해설, <b>한국어 포함 9개 언어</b>. 피라미드 아래 2곳 카운터에서 신분증을 맡기고 받아요. 입장권 예약 때 함께 예약하면 카운터 줄을 줄일 수 있어요."]],
+   links:[["루브르 안내(오디오가이드)","https://www.louvre.fr/en/visit/visitor-amenities",""]],
+   kor:[["투어라이브","루브르 핵심작품 투어 3시간 3분 · 올패스 포함","https://www.tourlive.co.kr/tour/1267"],
+        ["리슨트립","루브르 7,000원 · 웹에서 바로","https://www.listen-trip.com/louvre-museum-kr"]]},
+  {t:"14:30", n:"생트샤펠", bg:["mid","대여 있음 · 한국어 없음"],
+   rows:[["현장 대여","<b>€4</b>. 프랑스어·영어·독일어·이탈리아어·스페인어·일본어 6개 언어로 한국어는 없어요. 10~3월은 <b>15:45까지</b> 수령이고 입장권은 따로예요."]],
+   links:[["생트샤펠 안내","https://www.sainte-chapelle.fr/en/visit/practical-information",""]],
+   kor:[["투어라이브","생트샤펠 투어 20분 · 올패스 포함","https://www.tourlive.co.kr/tour/1432"],
+        ["리슨트립","생트샤펠·콩시에르주리 5,000원 · 두 곳을 한 번에","https://www.listen-trip.com/sainte-chapelle-conciergerie-kr"],
+        ["헤리티지 워킹","마레·시테섬 코스 89분에 노트르담·생트샤펠·콩시에르주리 포함","https://heritagewalking.com/ko/tours/paris-le-marais-ile-de-la-cite-medieval-heart-to-revolutionary-spirit"]]},
+  {t:"", n:"콩시에르주리 (선택)", bg:["mid","태블릿 · 한국어 없음"],
+   rows:[["현장","증강현실 태블릿 <b>Histopad €6</b>(프랑스어·영어·스페인어·독일어·이탈리아어·중국어 6개 언어, 한국어 없음)와 방문 안내서(11개 언어, 한국어 없음)가 있어요."]],
+   links:[["Histopad 안내","https://www.paris-conciergerie.fr/decouvrir/histopad",""]],
+   kor:[["리슨트립","생트샤펠·콩시에르주리 가이드 하나로 두 곳을 들어요","https://www.listen-trip.com/sainte-chapelle-conciergerie-kr"]]},
+  {t:"15:30", n:"노트르담 대성당", bg:["mid","앱·대여 있음 · 한국어 없음"],
+   rows:[["공식 앱","<b>무료</b>(프랑스어·영어·스페인어)로 3개 코스를 들을 수 있고, 무료 입장 예약도 앱에서 해요."],
+         ["현장 대여","<b>€6</b>. 프랑스어·영어·스페인어·독일어·포르투갈어·이탈리아어로 한국어는 없어요."]],
+   links:[["노트르담 앱(iPhone)","https://apps.apple.com/kr/app/id6738346001","app"],
+          ["방문 안내","https://www.notredamedeparis.fr/en/",""]],
+   kor:[["투어라이브","노트르담 대성당 투어 1시간 3분 · 올패스 포함","https://www.tourlive.co.kr/tour/1378"],
+        ["헤리티지 워킹","마레·시테섬 89분 코스에 노트르담 포함","https://heritagewalking.com/ko/tours/paris-le-marais-ile-de-la-cite-medieval-heart-to-revolutionary-spirit"],
+        ["로카라다","노트르담 페이지 · 한국어","https://localada.com/audio-guides/paris/notre-dame-de-paris/"]],
+   warn:"성당 안에서는 통화와 소리 재생을 자제해 달라고 안내해요. 이어폰을 꼭 챙기세요."}
+ ]},
+ {md:"12.19", dw:"토", city:"바르셀로나", c:"bcn", items:[
+  {t:"15:00", n:"보케리아 시장 · 람블라 거리", bg:["no","공식 오디오 없음"],
+   rows:[["공식","시장과 거리는 공식 오디오가 없어요."]],
+   kor:[["투어라이브","람블라스거리 산책 1시간 36분 · 올패스 포함","https://www.tourlive.co.kr/tour/1216"],
+        ["헤리티지 워킹","람블라·보케리아 62분 · 8곳 · 무료","https://heritagewalking.com/ko/tours/barcelona-la-rambla-boqueria-barcelonas-living-stage"],
+        ["로카라다","바르셀로나 21개 스톱 중 보케리아·람블라 포함","https://localada.com/audio-guides/barcelona/"]]},
+  {t:"15:30", n:"산타 마리아 델 피", bg:["mid","대여 있음 · 한국어 없음"],
+   rows:[["현장","문화 관람권(성인 €8)으로 성당·뮤지엄·정원·종탑을 볼 수 있어요. <b>오디오가이드 대여</b>는 카탈루냐어·스페인어·영어만 있어요(한국어 없음)."]],
+   links:[["공식 안내","https://basilicadelpi.cat/en/schedule-and-rates-2/",""]],
+   kor:[["헤리티지 워킹","고딕 지구 46분 코스로 주변을 함께 걸어요","https://heritagewalking.com/ko/tours/barcelona-gothic-quarter-2000-years-of-barcelona"]],
+   warn:"토요일 관람 시간은 10:00~18:00이에요."},
+  {t:"21:00", n:"FC 바르셀로나 경기", bg:["no","오디오 없음"],
+   rows:[["경기","오디오가이드가 없는 경기 관람이에요. 좌석 위치를 미리 확인하세요."]]}
+ ]},
+ {md:"12.20", dw:"일", city:"바르셀로나", c:"bcn", items:[
+  {t:"09:30", n:"카사 바트요", bg:["ok","티켓에 한국어 포함"],
+   rows:[["앱","<b>Gaudí App</b>이 티켓 겸 오디오가이드예요. <b>한국어 포함 15개 언어</b>이고, 실버 티켓은 각자 폰에 설치해 이어폰으로 들어요(태블릿은 골드·플래티넘)."],
+         ["현장","입장할 때 일반 해설·페르미나 이야기·주안 카를로스 이야기 중 하나를 골라요. 현장 무료 Wi-Fi가 있어요."]],
+   links:[["Gaudí App(iPhone)","https://apps.apple.com/kr/app/id6529530034","app"],
+          ["Gaudí App(Android)","https://play.google.com/store/apps/details?id=es.casabatllo.gaudiproject",""],
+          ["공식 안내","https://www.casabatllo.es/en/official-app/",""]],
+   warn:"이어폰과 보조배터리를 꼭 챙기세요. 앱이 무거워서 와이파이에서 미리 설치해 두는 게 좋아요."},
+  {t:"10:30", n:"카사 밀라 (외관)", bg:["no","오디오 불필요"],
+   rows:[["외관","내부에는 들어가지 않아 오디오가 필요 없어요. 건물 설명은 걸으면서 듣는 코스로 들으세요."]],
+   kor:[["투어라이브","가우디 투어 4시간 1분 · 올패스 포함","https://www.tourlive.co.kr/tour/76"],
+        ["헤리티지 워킹","그라시아 거리 66분 — 카사 바트요·카사 밀라·음악당","https://heritagewalking.com/ko/tours/barcelona-passeig-de-gracia-barcelonas-modernisme-boulevard"],
+        ["로카라다","카사 밀라(라 페드레라) 페이지 · 한국어","https://localada.com/audio-guides/barcelona/la-pedrera/"]]},
+  {t:"11:30", n:"구엘 공원", bg:["mid","공식 앱 · 한국어 없음"],
+   rows:[["공식 앱","<b>Park Güell Barcelona</b> 앱이 무료이고 지도·오디오가이드·360° 영상을 담고 있어요. 카탈루냐어·스페인어·영어·프랑스어 4개 언어로 <b>한국어는 없어요</b>. 입장 전에 설치하세요."]],
+   links:[["Park Güell 앱(iPhone)","https://apps.apple.com/kr/app/id6745973415","app"],
+          ["공식 앱 안내","https://parkguell.barcelona/en/app",""]],
+   kor:[["투어라이브","가우디 반일투어 — 구엘공원·성가족성당 1시간 55분 · 올패스","https://www.tourlive.co.kr/tour/1184"],
+        ["헤리티지 워킹","구엘 공원 46분 · 7곳 · 무료","https://heritagewalking.com/ko/tours/barcelona-park-guell-gaudis-garden-utopia"],
+        ["로카라다","구엘 공원 페이지 · 한국어","https://localada.com/audio-guides/barcelona/park-guell/"]],
+   warn:"11:30 입장(12:00까지) · Carretera del Carmel 입구 · 재입장 불가예요."}
+ ]},
+ {md:"12.21", dw:"월", city:"바르셀로나", c:"bcn", items:[
+  {t:"10:30", n:"피카소 미술관", bg:["no","월요일 휴관"],
+   rows:[["휴관","매주 월요일 휴관이에요(공식 안내). 오늘은 관람할 수 없어요."],
+         ["오디오","다른 날 간다면 공식 오디오가이드가 <b>한국어 포함</b>(51점, 12점 요약 30분)이고, 티켓+오디오 온라인 €19·입장만 €14예요."]],
+   links:[["공식 안내","https://museupicassobcn.cat/index.php/en/plan-your-visit/buy-tickets-and-opening-hours",""]],
+   kor:[["투어라이브","바르셀로나 피카소 미술관 1시간 10분 · 올패스 포함","https://www.tourlive.co.kr/tour/1339"]]},
+  {t:"12:00", n:"고딕 지구 · 비스베 다리 · 바르셀로나 대성당", bg:["mid","대성당 · 한국어 없음"],
+   rows:[["대성당","입장권에 오디오가이드가 붙어 있고(카탈루냐어·스페인어·영어·프랑스어·독일어·이탈리아어, <b>한국어 없음</b>), 옥상·회의실·VR 체험이 포함돼요. 성인 €16(공식)이고 당일 구매도 돼요."]],
+   links:[["대성당 관람 안내","https://catedralbcn.org/visita-turistica/",""]],
+   kor:[["투어라이브","바르셀로나 고딕지구 산책 2시간 32분 · 올패스 포함","https://www.tourlive.co.kr/tour/1226"],
+        ["헤리티지 워킹","고딕 지구 46분 · 8곳 · 무료","https://heritagewalking.com/ko/tours/barcelona-gothic-quarter-2000-years-of-barcelona"],
+        ["로카라다","바르셀로나 · 대성당·고딕 지구 포함","https://localada.com/audio-guides/barcelona/"]]},
+  {t:"15:30", n:"구엘 저택 (외관)", bg:["no","오디오 없음"],
+   rows:[["외관","월요일 휴관이라 외관만 봐요. 오디오가이드는 없어요."]]},
+  {t:"19:00", n:"카탈루냐 음악당 공연", bg:["no","오디오 없음"],
+   rows:[["공연","공연 관람이라 오디오가이드가 없어요. 건물 설명은 그라시아 거리 코스에 카탈루냐 음악당이 들어 있어요."]],
+   kor:[["헤리티지 워킹","그라시아 거리 66분 · 음악당 외관 포함","https://heritagewalking.com/ko/tours/barcelona-passeig-de-gracia-barcelonas-modernisme-boulevard"]]}
+ ]},
+ {md:"12.22", dw:"화", city:"바르셀로나", c:"bcn", items:[
+  {t:"09:15", n:"몬세라트", bg:["mid","앱 포함 · 한국어 없음"],
+   rows:[["앱","예매에 <b>Montserrat Visita</b> 앱 오디오가이드가 포함돼 있어요. 앱은 영어·카탈루냐어·스페인어·프랑스어·독일어·이탈리아어·폴란드어·포르투갈어·러시아어 9개 언어로 <b>한국어는 없어요</b>. 예매 정보로 앱에서 오디오가이드를 열어요."],
+         ["준비","산에서는 신호가 약해요. 출발 전 와이파이에서 앱과 오디오를 미리 받아 두세요."]],
+   links:[["Montserrat Visita(iPhone)","https://apps.apple.com/kr/app/id6443699383","app"],
+          ["공식 예매","https://www.montserratvisita.com/en",""]],
+   kor:[["투어라이브","오감만족 몬세라트 투어 1시간 40분 · 올패스 포함","https://www.tourlive.co.kr/tour/1224"]],
+   warn:"09:15 검은 성모상 알현 예약 · 하산 R5 11:45 / 12:10이에요."},
+  {t:"15:45", n:"사그라다 파밀리아", bg:["ok","티켓에 한국어 포함"],
+   rows:[["앱","<b>Sagrada Família 공식 앱</b> 오디오가이드가 티켓에 포함돼 있어요. <b>한국어 포함 19개 언어</b>, 표준 45분·익스프레스 25분이고 AR '보이지 않는 것들'도 있어요."],
+         ["준비","입장 전에 앱과 한국어 오디오를 미리 받고, 이어폰과 충전된 폰을 챙기세요. 11세 미만은 오디오가이드가 없어요(하율 양은 해당 없음)."]],
+   links:[["Sagrada Família 앱(iPhone)","https://apps.apple.com/kr/app/id1570335095","app"],
+          ["공식 안내","https://sagradafamilia.org/en/app-oficial",""]],
+   kor:[["투어라이브","가우디 반일투어 — 성가족성당 내부 설명 포함 · 올패스","https://www.tourlive.co.kr/tour/1184"],
+        ["헤리티지 워킹","사그라다 파밀리아 48분 · 8곳 · 무료","https://heritagewalking.com/ko/tours/barcelona-sagrada-familia-barcelona-tour"]],
+   warn:"15:45 입장(15:00 도착) · Carrer de la Marina 입구 · 여권 지참이에요."},
+  {t:"18:00", n:"산 파우 병원 마켓", bg:["no","오디오 없음"],
+   rows:[["마켓","크리스마스 마켓이라 오디오가이드가 없어요. 산 파우 병원 내부 관람은 이번 일정에 없어요."]]}
+ ]},
+ {md:"12.23", dw:"수", city:"바르셀로나", c:"bcn", items:[
+  {t:"10:00", n:"람블라 산책 · 바르셀로네타 해변 · 시우타데야 공원", bg:["no","공식 오디오 없음"],
+   rows:[["공식","공식 오디오가 없어요."]],
+   kor:[["투어라이브","람블라스거리 산책 1시간 36분 · 올패스 포함","https://www.tourlive.co.kr/tour/1216"],
+        ["헤리티지 워킹","람블라·보케리아 62분 · 무료","https://heritagewalking.com/ko/tours/barcelona-la-rambla-boqueria-barcelonas-living-stage"]],
+   warn:"16:00 호텔에서 짐 찾기 전에 마무리하고, 16:30 공항버스를 타요."}
+ ]}
+];
+function auBtn(t, u, cls){
+  if(!u) return '<span class="abtn">' + esc(t) + '</span>';
+  return '<a class="abtn' + (cls ? ' ' + cls : '') + '" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(t) + '</a>';
+}
+function audioCard(it){
+  var h = '<div class="agcard"><div class="agtop"><span class="agt">' + esc(it.t) + '</span><span class="agn">' + esc(it.n) + '</span>';
+  if(it.bg) h += '<span class="abg ' + it.bg[0] + '">' + esc(it.bg[1]) + '</span>';
+  h += '</div>';
+  var i, rows = it.rows || [];
+  for(i=0;i<rows.length;i++) h += '<div class="agrow"><span class="agk">' + esc(rows[i][0]) + '</span><span class="agv">' + rows[i][1] + '</span></div>';
+  if(it.links && it.links.length){
+    h += '<div class="aglinks">';
+    for(i=0;i<it.links.length;i++) h += auBtn(it.links[i][0], it.links[i][1], it.links[i][2]);
+    h += '</div>';
+  }
+  if(it.kor && it.kor.length){
+    h += '<div class="agkor"><div class="agkh">🎧 한국어로 듣기</div>';
+    for(i=0;i<it.kor.length;i++){
+      var k = it.kor[i];
+      h += '<div class="agkr"><span class="agp">' + esc(k[0]) + '</span><span class="agkt">' + k[1] + '</span>'
+         + (k[2] ? '<a class="abtn" href="' + esc(k[2]) + '" target="_blank" rel="noopener noreferrer">열기</a>' : '') + '</div>';
+    }
+    h += '</div>';
+  }
+  if(it.warn) h += '<div class="agwarn">' + it.warn + '</div>';
+  return h + '</div>';
+}
+function renderAudio(){
+  var h = '', i, j;
+  h += '<div class="aumemo" style="margin-top:12px"><div class="amh">한눈에</div>';
+  for(i=0;i<AUSUM.length;i++) h += '<div class="amt"><span class="amn">' + esc(AUSUM[i][0]) + '</span>' + AUSUM[i][1] + '</div>';
+  h += '</div>';
+  h += '<div class="agcard"><div class="agtop"><span class="agn">📲 미리 설치할 앱</span></div><div class="aglinks">';
+  for(i=0;i<AUAPPS.length;i++) h += auBtn(AUAPPS[i][0], AUAPPS[i][1], 'app');
+  h += '</div><div class="agsub">리슨트립·헤리티지 워킹은 앱 없이 웹에서 열려요. 투어라이브 올패스는 결제한 계정으로 로그인하고, 프로필의 올패스 초대 관리에서 1+1 코드로 두 번째 기기를 열어요.</div></div>';
+  for(i=0;i<AUDIO.length;i++){
+    var d = AUDIO[i];
+    h += '<div class="agday"><div class="agdh"><b>' + esc(d.md) + ' ' + esc(d.dw) + '</b><span class="' + (d.c === 'bcn' ? 'b' : '') + '">' + esc(d.city) + '</span></div>';
+    for(j=0;j<d.items.length;j++) h += audioCard(d.items[j]);
+    h += '</div>';
+  }
+  el("audioBody").innerHTML = h;
+}
+
 /* ---------------- 탭 ---------------- */
-var PAGES = { itin:"page-itin", place:"page-place", shop:"page-shop", book:"page-book", prep:"page-prep" };
+var PAGES = { itin:"page-itin", audio:"page-audio", place:"page-place", shop:"page-shop", book:"page-book", prep:"page-prep" };
 function switchTab(name){
   for(var k in PAGES){ if(!PAGES.hasOwnProperty(k)) continue;
     var n = el(PAGES[k]); if(!n) continue;
@@ -720,7 +972,7 @@ function boot(){
   if(S.day === null) S.day = 0;
   el("dday").textContent = dday();
   renderChips(); renderDay();
-  renderPlaces(); renderShop(); renderPrep(); renderBook();
+  renderPlaces(); renderShop(); renderPrep(); renderBook(); renderAudio();
   if(!LS.ok){
     var ws = document.querySelectorAll(".storewarn");
     for(var w=0;w<ws.length;w++) ws[w].removeAttribute("hidden");
